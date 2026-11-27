@@ -1176,7 +1176,6 @@ class ActWorkspaceView extends ItemView {
       container.empty();
       container.addClass("act-root");
 
-      this.renderOverview(container);
       this.renderMainTabs(container);
 
       if (this.activeTab === "focus" || this.activeTab === "action") await this.buildDuplicateIndex();
@@ -1194,26 +1193,6 @@ class ActWorkspaceView extends ItemView {
     }
   }
 
-
-  private renderOverview(container: HTMLElement) {
-    const card = container.createDiv({ cls: "act-overview" });
-    const toolbar = card.createDiv({ cls: "act-ov-toolbar" });
-
-    const header = toolbar.createDiv({ cls: "act-ov-skill-header" });
-    header.createSpan({ text: "常用技能", cls: "act-ov-skill-title" });
-    header.createSpan({ text: "一键唤起 AI Agent，让笔记自己思考", cls: "act-ov-skill-desc" });
-
-    const skills = toolbar.createDiv({ cls: "act-ov-skills" });
-    const skillItems = this.plugin.settings.skillItems.length > 0 ? this.plugin.settings.skillItems : QUICK_SKILLS;
-    for (const item of skillItems) {
-      const chip = skills.createEl("button", {
-        text: item.label,
-        cls: "act-ov-skill",
-        attr: { title: `运行 Skill：${item.skill}` }
-      });
-      chip.addEventListener("click", () => this.plugin.openSkillInTerminal(item.skill));
-    }
-  }
 
   private renderMainTabs(container: HTMLElement) {
     const tabs = container.createDiv({ cls: "act-tabs" });
@@ -3199,7 +3178,7 @@ class ActWorkspaceSettingTab extends PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("act-settings");
 
-    const tabs = ["行动", "时间", "Skill"];
+    const tabs = ["行动", "时间", "终端"];
     if (this.activeTab >= tabs.length) this.activeTab = 0;
     const tabBar = containerEl.createDiv({ cls: "act-settings-tab-bar" });
     const contentEl = containerEl.createDiv({ cls: "act-settings-content" });
@@ -3236,69 +3215,6 @@ class ActWorkspaceSettingTab extends PluginSettingTab {
     }
   }
 
-  // 说明文案里的 CLI 名称跟随「CLI 工具」下拉框，避免出现「claude 或 codex」这种要用户自己二选一的写法
-  // 判定条件必须与 buildSkillCommand / CLI 下拉框保持一致（都用 "claude '"），
-  // 否则说明写着 Claude Code、实际执行的却是 codex
-  private currentCli(): { bin: string; label: string } {
-    return detectSkillCli(this.plugin.settings.skillCommandTemplate);
-  }
-
-  // 只渲染当前平台的说明。分「必做 / 点了会怎样 / 出问题时」三段：
-  // 前置条件提到最前，推荐项唯一，备选项降级到排障段落
-  private renderSkillUsageGuide(container: HTMLElement) {
-    const { bin, label } = this.currentCli();
-    const platform = getRuntimePlatform();
-    const isWin = platform === "win32";
-    const isMac = platform === "darwin";
-    const envName = isMobileRuntime() ? "手机端" : isWin ? "Windows" : isMac ? "macOS" : "Linux";
-
-    const guide = container.createDiv({ cls: "act-settings-guide act-skill-usage-guide" });
-    const head = guide.createDiv({ cls: "act-skill-guide-head" });
-    head.createEl("h4", { text: "Skill 使用说明" });
-    head.createSpan({ text: `当前环境：${envName}`, cls: "act-skill-guide-env" });
-
-    const section = (title: string) => {
-      const box = guide.createDiv({ cls: "act-skill-usage-platform" });
-      box.createEl("strong", { text: title });
-      return box.createEl("ul");
-    };
-
-    if (isMobileRuntime()) {
-      const steps = section("手机端");
-      steps.createEl("li", { text: `手机端无法启动终端，${label} 也不能在手机上运行。` });
-      steps.createEl("li", { text: "点 Skill 按钮只会把命令复制到剪贴板，需要回到电脑上执行。" });
-      return;
-    }
-
-    // ===== 必做 =====
-    const must = section("必做");
-    must.createEl("li", {
-      text: isWin
-        ? `确认已安装 ${label}：在命令提示符或 PowerShell 运行 ${bin} --version`
-        : `确认已安装 ${label}：在终端运行 ${bin} --version`
-    });
-    must.createEl("li", {
-      text: isWin
-        ? "终端模式选「系统终端」——Windows 上唯一不需要额外依赖的方式。"
-        : "终端模式选「系统终端」（直接打开 macOS Terminal）或「Terminal 插件」（在 Obsidian 内嵌终端里运行），两者都可用。"
-    });
-
-    // ===== 点了会怎样 =====
-    const expect = section("点了会怎样");
-    expect.createEl("li", { text: `终端打开 → 自动进入 Vault 目录 → 启动 ${label} → 技能名已填好。` });
-    expect.createEl("li", { text: "如果终端没打开、或打开后是空的，说明没成功，看下面一段。" });
-
-    // ===== 出问题时 =====
-    const trouble = section("出问题时");
-    if (isWin) {
-      trouble.createEl("li", { text: "提示「终端缩放器意外退出：9009」→ 这是 Terminal 插件缺 Python。把终端模式改为「系统终端」即可绕开（该插件设置里没有 Python 字段，只能改原始 JSON，不推荐折腾）。" });
-      trouble.createEl("li", { text: `终端闪一下就关、或提示「不是内部或外部命令」→ ${bin} 不在 PATH 上。先在命令提示符确认 ${bin} --version 能跑。` });
-    } else {
-      trouble.createEl("li", { text: "提示「终端已打开但未能就绪」→ Terminal 插件的内嵌终端没起来，改用「系统终端」重试。" });
-      trouble.createEl("li", { text: `终端提示 command not found: ${bin} → 该命令不在 PATH 上。若你是用 shell 函数或别名包装的，请改用「仅复制命令」手动粘贴。` });
-    }
-    trouble.createEl("li", { text: "想用自己的终端或远程环境 → 选「仅复制命令」，点 Skill 后手动粘贴执行。" });
-  }
 
 
 
@@ -3692,74 +3608,6 @@ class ActWorkspaceSettingTab extends PluginSettingTab {
       });
     }
 
-    new Setting(container)
-      .setName("CLI 工具")
-      .setDesc("选择用于运行 Skill 的命令行工具")
-      .addDropdown((dropdown) => {
-        dropdown.addOption("claude", "Claude Code（claude）");
-        dropdown.addOption("codex", "Codex（codex）");
-        const current = this.plugin.settings.skillCommandTemplate;
-        dropdown.setValue(detectSkillCli(current).bin);
-        dropdown.onChange(async (value) => {
-          if (value === "claude") {
-            this.plugin.settings.skillCommandTemplate = "cd {{vault}} && claude -- '{{skill}}'";
-          } else {
-            this.plugin.settings.skillCommandTemplate = "cd {{vault}} && codex -- '{{skill}}'";
-          }
-          await this.plugin.saveSettings();
-          this.renderTabContent(container); // 说明里的 CLI 名称随之更新
-        });
-      });
-
-    this.renderSkillUsageGuide(container);
-
-    const skillListEl = container.createDiv({ cls: "act-settings-skill-list" });
-    this.renderSkillList(skillListEl);
-  }
-
-  private renderSkillList(container: HTMLElement) {
-    container.empty();
-    const skills = this.plugin.settings.skillItems;
-
-    for (let i = 0; i < skills.length; i++) {
-      const item = skills[i];
-      new Setting(container)
-        .setName(`#${i + 1}`)
-        .addText((text) => {
-          text.setPlaceholder("按钮名称");
-          text.setValue(item.label);
-          text.inputEl.style.width = "80px";
-          text.onChange(async (value) => {
-            item.label = value;
-            await this.plugin.saveSettings();
-          });
-        })
-        .addText((text) => {
-          text.setPlaceholder("skill 名称（如 日常-每日开场）");
-          text.setValue(item.skill);
-          text.inputEl.style.width = "200px";
-          text.onChange(async (value) => {
-            item.skill = value;
-            await this.plugin.saveSettings();
-          });
-        })
-        .addExtraButton((btn) => {
-          btn.setIcon("trash-2").setTooltip("删除").onClick(async () => {
-            skills.splice(i, 1);
-            await this.plugin.saveSettings();
-            this.renderSkillList(container);
-          });
-        });
-    }
-
-    new Setting(container)
-      .addButton((btn) => {
-        btn.setButtonText("添加 Skill").setCta().onClick(async () => {
-          skills.push({ label: "", skill: "" });
-          await this.plugin.saveSettings();
-          this.renderSkillList(container);
-        });
-      });
   }
 
   private addSettingsStyles(container: HTMLElement) {
