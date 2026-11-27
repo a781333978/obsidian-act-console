@@ -367,30 +367,6 @@
   border-color: var(--act-green);
 }
 
-.act-section[data-theme="dark"] .act-flow-step {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.10);
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.act-section[data-theme="dark"] .act-flow-step:hover {
-  background: var(--act-green-muted);
-  color: var(--act-card-dark);
-  border-color: var(--act-green-muted);
-}
-
-.act-section[data-theme="dark"] .act-flow-step.is-active {
-  background: var(--act-text-inv);
-  color: var(--act-card-dark);
-  border-color: var(--act-text-inv);
-}
-
-.act-section[data-theme="dark"] .act-flow-step.is-done {
-  background: var(--act-green);
-  color: var(--act-text-inv);
-  border-color: var(--act-green);
-}
-
 .act-section[data-theme="dark"] .act-day {
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(255, 255, 255, 0.10);
@@ -509,298 +485,8 @@
 }
 
 /* ========= DIDA FIXED SCHEDULE ========= */
-.act-dida-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 12px;
-}
-
-.act-dida-source-inline {
-  margin: -4px 0 14px;
-  color: var(--act-text-faint);
-  font-size: 10px;
-  font-weight: 400;
-}
-
-.act-dida-header-actions {
-  position: absolute;
-  top: 38px;
-  right: 18px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.act-dida-tool {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--act-border-strong);
-  border-radius: 999px;
-  background: var(--act-card);
-  color: var(--act-text-soft);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.act-dida-tool:hover {
-  background: var(--act-green);
-  color: var(--act-text-inv);
-  border-color: var(--act-green);
-}
-
-.act-dida-tool-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  flex: 0 0 auto;
-}
-
-.act-dida-tool-label {
-  display: inline-flex;
-  align-items: center;
-  line-height: 1;
-}
-
-.act-dida-panel {
-  min-width: 0;
-  padding: 16px;
-  border: 1px solid var(--act-border);
-  border-radius: var(--act-r-sm);
-  background: var(--act-bg);
-  transition: padding 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
-}
 
 /* 彩色面板 — 今日暖黄，未安排暖蓝，参考 Payview 项目彩色卡 */
-.act-dida-panel:first-child {
-  background: var(--act-warm-yellow);
-  border-color: var(--act-warm-yellow-border);
-}
-
-.act-dida-panel:nth-child(2) {
-  background: var(--act-warm-blue);
-  border-color: var(--act-warm-blue-border);
-}
-
-.act-dida-panel-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.act-dida-panel.is-collapsed {
-  padding: 14px 16px;
-  cursor: pointer;
-}
-
-.act-dida-panel-toggle {
-  display: inline-flex;
-  min-width: 0;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  border: 0 !important;
-  background: transparent !important;
-  color: var(--act-text) !important;
-  box-shadow: none !important;
-  cursor: pointer;
-  text-align: left;
-}
-
-.act-dida-panel-toggle-icon {
-  display: inline-flex;
-  width: 14px;
-  flex: 0 0 14px;
-  justify-content: center;
-  color: var(--act-text-faint);
-  font-size: 12px;
-  line-height: 1;
-}
-
-.act-dida-panel-title {
-  color: var(--act-text);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.act-dida-count {
-  flex: 0 0 auto;
-  color: var(--act-text-faint);
-  font-size: 12px;
-  font-weight: 600;
-  text-align: right;
-}
-
-.act-dida-filter {
-  display: inline-flex;
-  max-width: 100%;
-  margin-top: 8px;
-  padding: 5px 8px;
-  border-radius: 8px;
-  background: var(--act-card);
-  color: var(--act-text-soft);
-  font-family: var(--act-mono);
-  font-size: 10px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.act-dida-task {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 0;
-  border-top: 1px solid var(--act-border);
-}
-
-.act-dida-task:first-child {
-  border-top: 0;
-}
-
-.act-dida-task.is-completing {
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.act-dida-task.is-mutating {
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.act-dida-check {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 18px;
-  flex: 0 0 16px;
-  margin-top: 2px;
-  cursor: pointer;
-}
-
-.act-dida-check > div {
-  width: 12px;
-  height: 12px;
-  border: 1.5px solid var(--act-text-faint);
-  border-radius: 50%;
-  transition: all 0.15s ease;
-}
-
-.act-dida-check:hover > div {
-  border-color: var(--act-green);
-  background: var(--act-green);
-}
-
-.act-dida-body {
-  display: flex;
-  flex: 1 1 auto;
-  min-width: 0;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.act-dida-title {
-  display: block;
-  min-width: 0;
-  color: var(--act-text);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
-.act-dida-priority {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 6px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--act-green);
-  color: var(--act-text-inv);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.3;
-  vertical-align: middle;
-}
-
-.act-dida-overdue {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 6px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: #FFE7E0;
-  color: #B5422B;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.3;
-  vertical-align: middle;
-}
-
-.act-dida-due {
-  color: var(--act-text-faint);
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.act-dida-due.is-overdue {
-  color: #B5422B;
-  font-weight: 700;
-}
-
-.act-dida-task-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: 0 0 auto;
-  margin-left: auto;
-}
-
-.act-dida-task-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 1px solid var(--act-border);
-  border-radius: 999px;
-  background: var(--act-card);
-  color: var(--act-text-faint);
-  cursor: pointer;
-}
-
-.act-dida-task-action svg {
-  width: 13px;
-  height: 13px;
-  color: currentColor;
-  stroke: currentColor;
-}
-
-.act-dida-task-action:hover {
-  border-color: var(--act-green);
-  background: var(--act-green-light);
-  color: var(--act-green-deep);
-}
-
-.act-dida-desc {
-  color: var(--act-text-faint);
-  font-size: 11px;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
 
 /* ========= GROUP LABEL — 彩色区分聚焦/跟进 ========= */
 .act-group-label {
@@ -948,8 +634,7 @@
   color: var(--act-orange);
 }
 
-.act-ready,
-.act-flow-step.is-done {
+.act-ready {
   border-color: var(--act-green);
   color: var(--act-green);
 }
@@ -1328,43 +1013,6 @@
 }
 
 /* ========= 12-WEEK FLOW ========= */
-.act-flow {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.act-flow-step {
-  min-height: 40px;
-  padding: 8px 6px;
-  border: 1px solid var(--act-border-strong);
-  border-radius: 12px;
-  background: var(--act-bg);
-  color: var(--act-text-soft);
-  font-size: 12px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.act-flow-step:hover {
-  background: var(--act-green-light);
-  color: var(--act-green-deep);
-  border-color: var(--act-green-muted);
-}
-
-.act-flow-step.is-active {
-  background: var(--act-green-deep);
-  color: var(--act-text-inv);
-  border-color: var(--act-green-deep);
-}
-
-.act-flow-step.is-done {
-  background: var(--act-green);
-  color: var(--act-text-inv);
-  border-color: var(--act-green);
-}
 
 /* ========= WEEK GRID ========= */
 .act-week-grid {
@@ -1442,7 +1090,6 @@
 
 /* ========= META ROWS ========= */
 .act-project-meta,
-.act-chip-row,
 .act-read-meta,
 .act-resource-grid {
   display: flex;
@@ -1988,64 +1635,6 @@
   line-height: 1.45;
 }
 
-.act-modal-field-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 10px;
-  margin: 4px 0 10px;
-}
-
-.act-modal-field {
-  min-width: 0;
-}
-
-.act-modal-field label {
-  display: block;
-  margin: 0 0 5px;
-  color: #8FA39B !important;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.act-note-modal .act-modal-field input.act-input,
-.act-note-modal .act-modal-field select.act-input,
-.modal:has(.act-modal) .act-modal-field input.act-input {
-  margin: 0;
-}
-
-.modal:has(.act-modal) .act-modal-field select.act-input {
-  margin: 0;
-}
-
-.act-due-quick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.act-due-quick button {
-  min-height: 28px;
-  padding: 0 10px;
-  border: 1px solid rgba(45, 106, 79, 0.18) !important;
-  border-radius: 999px !important;
-  background: #FFFFFF !important;
-  color: #2D6A4F !important;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.act-due-quick button:hover {
-  border-color: #40916C !important;
-  background: #F4F6F3 !important;
-}
-
-.act-due-quick button.is-clear {
-  color: #8FA39B !important;
-}
-
 .act-note-modal input.act-input:focus,
 .act-note-modal select.act-input:focus,
 .act-note-modal textarea.act-input:focus,
@@ -2159,27 +1748,8 @@
   color: #E8F0EC;
 }
 
-.theme-dark .act-modal-field label {
-  color: #9FB5AB !important;
-}
-
 .theme-dark .act-modal-helper {
   color: #A8BDB3 !important;
-}
-
-.theme-dark .act-due-quick button {
-  border-color: rgba(82, 183, 136, 0.18) !important;
-  background: #1A2420 !important;
-  color: #CDE9DC !important;
-}
-
-.theme-dark .act-due-quick button:hover {
-  border-color: #52B788 !important;
-  background: #0F1612 !important;
-}
-
-.theme-dark .act-due-quick button.is-clear {
-  color: #8EA69A !important;
 }
 
 .theme-dark .act-note-modal .act-modal-actions button,
@@ -2199,9 +1769,7 @@
 .act-root .act-action-button span,
 .act-root .act-tab *,
 .act-root .act-subtab *,
-.act-root .act-flow-step *,
 .act-root .act-day *,
-.act-root .act-dida-tool *,
 .act-root .act-mini-btn *,
 .act-root .act-ai-action * {
   color: currentColor !important;
@@ -2256,12 +1824,9 @@
 .theme-dark .act-read-item,
 .theme-dark .act-resource-card,
 .theme-dark .act-read-stat,
-.theme-dark .act-flow-step,
 .theme-dark .act-day,
 .theme-dark .act-badge,
 .theme-dark .act-chip,
-.theme-dark .act-dida-panel,
-.theme-dark .act-dida-tool,
 .theme-dark .act-subtab,
 .theme-dark .act-small-action,
 .theme-dark .act-action-remark-box {
@@ -2273,11 +1838,6 @@
 .theme-dark .act-subtab.is-active {
   background-color: var(--act-card-dark) !important;
   color: var(--act-text) !important;
-}
-
-.theme-dark .act-flow-step.is-active {
-  background-color: var(--act-green-deep) !important;
-  color: #FFFFFF !important;
 }
 
 .theme-dark .act-day.is-today {
@@ -2298,26 +1858,6 @@
 .theme-dark .act-read-stat:first-child,
 .theme-dark .act-read-stat:nth-child(2) {
   color: var(--act-text) !important;
-}
-
-.theme-dark .act-platform-card[data-color="green"] {
-  background: var(--act-warm-yellow) !important;
-  border-color: var(--act-warm-yellow-border) !important;
-}
-
-.theme-dark .act-platform-card[data-color="purple"] {
-  background: var(--act-warm-pink) !important;
-  border-color: var(--act-warm-pink-border) !important;
-}
-
-.theme-dark .act-dida-panel:first-child {
-  background: var(--act-warm-yellow) !important;
-  border-color: var(--act-warm-yellow-border) !important;
-}
-
-.theme-dark .act-dida-panel:nth-child(2) {
-  background: var(--act-warm-blue) !important;
-  border-color: var(--act-warm-blue-border) !important;
 }
 
 .theme-dark .act-project-card {
@@ -2341,7 +1881,6 @@
   border-color: var(--act-green-muted) !important;
 }
 
-.theme-dark .act-flow-step.is-done,
 .theme-dark .act-group-label {
   background-color: var(--act-green) !important;
   color: #FFFFFF !important;
@@ -2387,8 +1926,6 @@
 .theme-dark .act-remark,
 .theme-dark .act-action-remark-text,
 .theme-dark .act-advice-list,
-.theme-dark .act-dida-due,
-.theme-dark .act-dida-desc,
 .theme-dark .act-publish-titleline {
   color: var(--act-text-soft) !important;
 }
@@ -2397,8 +1934,6 @@
 .theme-dark .act-filter-note,
 .theme-dark .act-date,
 .theme-dark .act-action-remark-label,
-.theme-dark .act-dida-source-inline,
-.theme-dark .act-dida-count,
 .theme-dark .act-publish-week-id,
 .theme-dark .act-publish-week-range {
   color: var(--act-text-faint) !important;
@@ -2409,27 +1944,6 @@
   border-top-color: rgba(255, 255, 255, 0.12);
 }
 
-.theme-dark .act-dida-task-action {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--act-text-soft);
-}
-
-.theme-dark .act-dida-task-action:hover {
-  border-color: var(--act-green-muted);
-  background: rgba(82, 183, 136, 0.16);
-  color: var(--act-green-deep);
-}
-
-.theme-dark .act-dida-overdue {
-  background: rgba(255, 119, 89, 0.18);
-  color: #FFB09A;
-}
-
-.theme-dark .act-dida-due.is-overdue {
-  color: #FFB09A !important;
-}
-
 .theme-dark .act-progress-task-meta span {
   border-color: rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.08);
@@ -2437,8 +1951,6 @@
 }
 
 .theme-dark .act-advice-title,
-.theme-dark .act-dida-panel-title,
-.theme-dark .act-dida-title,
 .theme-dark .act-publish-count,
 .theme-dark .act-publish-week.has-published .act-publish-week-id {
   color: var(--act-text) !important;
@@ -2448,33 +1960,19 @@
 .theme-dark .act-remark,
 .theme-dark .act-highlight,
 .theme-dark .act-action-remark-box,
-.theme-dark .act-dida-panel,
-.theme-dark .act-dida-filter,
-.theme-dark .act-flow-step,
 .theme-dark .act-day,
 .theme-dark .act-badge,
 .theme-dark .act-chip {
   background-color: var(--act-bg) !important;
 }
 
-.theme-dark .act-dida-task {
-  border-color: var(--act-border);
-}
-
-.theme-dark .act-dida-check > div,
 .theme-dark .act-focus-action-check > div {
   border-color: var(--act-text-faint);
 }
 
-.theme-dark .act-dida-check:hover > div,
 .theme-dark .act-focus-action-check:hover > div {
   border-color: var(--act-green);
   background-color: var(--act-green);
-}
-
-.theme-dark .act-dida-priority {
-  background-color: var(--act-green) !important;
-  color: #FFFFFF !important;
 }
 
 .theme-dark .act-priority {
@@ -2554,19 +2052,11 @@
     max-height: none;
   }
 
-  .act-dida-layout {
-    grid-template-columns: 1fr;
-  }
+  
 
-  .act-dida-header-actions {
-    position: static;
-    flex-wrap: wrap;
-    margin: -4px 0 12px;
-  }
+  
 
-  .act-dida-count {
-    text-align: left;
-  }
+  
 
   .act-small-action {
     position: static;
@@ -2581,9 +2071,7 @@
     white-space: normal;
   }
 
-  .act-flow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  
 
   .act-subtabs {
     flex-wrap: wrap;
@@ -2593,9 +2081,7 @@
     grid-template-columns: 1fr;
   }
 
-  .act-analytics-platforms {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
+  
 
   .act-publish-week {
     grid-template-columns: 86px minmax(0, 1fr);
@@ -2603,59 +2089,6 @@
 }
 
 /* ========= ANALYTICS TAB ========= */
-
-.act-analytics-platforms {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin: 12px 0;
-}
-
-.act-platform-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 18px 12px;
-  border: 1px solid var(--act-border);
-  border-radius: var(--act-r-sm);
-  background: var(--act-card);
-  box-shadow: var(--act-shadow-sm);
-  transition: all 0.2s ease;
-}
-
-.act-platform-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--act-shadow);
-}
-.act-platform-card.is-clickable {
-  cursor: pointer;
-}
-
-.act-platform-card[data-color="green"] {
-  background: var(--act-warm-yellow);
-  border-color: var(--act-warm-yellow-border);
-}
-
-.act-platform-card[data-color="purple"] {
-  background: var(--act-warm-pink);
-  border-color: var(--act-warm-pink-border);
-}
-
-.act-platform-value {
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--act-text);
-}
-
-.act-platform-name {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--act-text-soft);
-}
 
 /* --- Month Summary --- */
 .act-month-summary {
@@ -3386,10 +2819,7 @@
   color: var(--text-faint);
   background: var(--background-modifier-border);
 }
-.act-completed-source.is-dida {
-  color: #fff;
-  background: #4a90d9;
-}
+
 .act-completed-source.is-plan {
   color: #fff;
   background: var(--act-green-deep, #2d5a3d);
@@ -3615,36 +3045,6 @@
 }
 
 /* ===== Focus Tab: Recent Thoughts ===== */
-
-.act-thought-row {
-  padding: 8px 10px;
-  border-radius: 6px;
-  margin-bottom: 4px;
-  transition: background 0.15s;
-}
-
-.act-thought-row.is-clickable {
-  cursor: pointer;
-}
-
-.act-thought-row:hover {
-  background: var(--background-modifier-hover);
-}
-
-.act-thought-date {
-  font-size: 10px;
-  color: var(--text-faint);
-  margin-bottom: 2px;
-}
-
-.act-thought-preview {
-  font-size: 12px;
-  color: var(--text-normal);
-  line-height: 1.5;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 
 /* ===== Dark theme overrides for focus sections ===== */
 
@@ -4531,54 +3931,6 @@
 
 /* ===== Card Tab: Index Card Overview ===== */
 
-.act-index-group {
-  margin-top: 10px;
-}
-
-.act-index-group-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--act-text-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  margin-bottom: 6px;
-}
-
-.act-index-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  margin: 0 4px 4px 0;
-  border: 1px solid var(--act-border);
-  border-radius: var(--act-r-sm);
-  font-size: 12px;
-  color: var(--act-text-soft);
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.act-index-chip:hover {
-  border-color: var(--act-green);
-  color: var(--act-green-deep);
-  background: rgba(34, 197, 94, 0.06);
-}
-
-.act-index-chip-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 8px;
-  background: var(--act-green);
-  color: white;
-  font-size: 10px;
-  font-weight: 700;
-}
-
 /* Startup screen */
 .act-startup {
   display: flex;
@@ -4680,20 +4032,4 @@
 }
 
 /* ========= UPDATE NOTES ========= */
-.act-update-notes {
-  margin-top: 10px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: var(--background-secondary);
-  font-size: 13px;
-  line-height: 1.6;
-}
 
-.act-update-notes-title {
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.act-update-notes-item {
-  padding-left: 6px;
-}
