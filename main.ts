@@ -116,7 +116,6 @@ interface TemplatePaths {
 
 interface ActWorkspaceSettings {
   promptDrafts: Record<string, NotePromptValue>;
-  progressDrafts: Record<string, { text: string; type: string }>;
   progressLog: ProgressLogSettings;
   recentProgressLimit: 3 | 7 | 14;
   skillItems: SkillShortcut[];
@@ -160,7 +159,6 @@ const DEFAULT_PROGRESS_LOG: ProgressLogSettings = {
 
 const DEFAULT_SETTINGS: ActWorkspaceSettings = {
   promptDrafts: {},
-  progressDrafts: {},
   progressLog: { ...DEFAULT_PROGRESS_LOG },
   recentProgressLimit: 3,
   skillItems: QUICK_SKILLS.map((s) => ({ ...s })),
@@ -188,9 +186,6 @@ function formatDateOnly(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-function formatDateTime(date: Date): string {
-  return `${formatDateOnly(date)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
-}
 
 function getWeekdayShortName(date: Date): string {
   return ["日", "一", "二", "三", "四", "五", "六"][date.getDay()];
@@ -486,29 +481,7 @@ function extractProgressTypeTag(text: string): { tag: string; body: string } {
   return { tag: "", body: text };
 }
 
-function buildProgressEntry(text: string, format: ProgressLogFormat, headingLevel = 3): string {
-  const time = formatDateTime(new Date());
-  const body = text.trim();
-  if (format === "bullet-time") return `- ${time} ${body}`;
-  return `${"#".repeat(headingLevel)} ${time}\n\n${body}`;
-}
 
-function appendProgressEntry(content: string, text: string, progressLog: ProgressLogSettings = DEFAULT_PROGRESS_LOG): string {
-  const target = parseConfigHeading(progressLog.heading, 2, "进展记录");
-  const entryHeadingLevel = target.level >= 3 ? Math.min(6, target.level + 1) : 3;
-  const entry = buildProgressEntry(text, progressLog.format, entryHeadingLevel);
-  const section = findProgressSection(content, progressLog.heading);
-  if (!section) {
-    const trimmed = content.replace(/\s*$/, "");
-    return `${trimmed}\n\n${"#".repeat(target.level)} ${target.title}\n\n${entry}\n`;
-  }
-
-  const lines = content.split("\n");
-  let insertAt = section.start;
-  while (insertAt < section.end && lines[insertAt].trim() === "") insertAt += 1;
-  lines.splice(insertAt, 0, entry, "");
-  return lines.join("\n").replace(/\s*$/, "\n");
-}
 
 function parseCheckboxesInSection(content: string, heading: string): WeekTask[] {
   const sectionLines: string[] = [];
@@ -1070,7 +1043,6 @@ class ActWorkspaceView extends ItemView {
   private activeTab: MainTab = "focus";
   private selectedProgressTaskPath = "";
   private focusActionFolder: "focus" | "active" | "maybe" = "focus";
-  private get progressDrafts() { return this.plugin.settings.progressDrafts; }
   private get F() { return this.plugin.settings.folders; }
   private renderTimer: number | null = null;
   private isRendering = false;
@@ -1796,77 +1768,6 @@ class ActWorkspaceView extends ItemView {
       });
     }
 
-    // --- 记录进展（输入框）---
-    const editor = container.createDiv({ cls: "act-workbench-editor" });
-    editor.createDiv({ text: "记录进展", cls: "act-workbench-editor-title act-section-title" });
-    this.sectionInfo(editor, {
-      source: `写入到任务笔记 → ${this.plugin.settings.progressLog.heading} 区块顶部`,
-      rule: `选择类型后输入内容，保存后按「${this.plugin.settings.progressLog.format === "bullet-time" ? "项目符 + 时间" : "三级标题 + 时间"}」插入。非进展类型会以【类型】前缀写入，如【卡点】内容。`
-    });
-    const draft = this.progressDrafts[task.filePath] ?? { text: "", type: "进展" };
-    let recordType = draft.type;
-    let draftSaveTimer: number | null = null;
-    const saveDraft = () => { this.progressDrafts[task.filePath] = draft; this.plugin.saveSettings(); };
-    // 输入防抖：避免每敲一个键就写一次 data.json
-    const saveDraftDebounced = () => {
-      if (draftSaveTimer !== null) window.clearTimeout(draftSaveTimer);
-      draftSaveTimer = window.setTimeout(() => {
-        draftSaveTimer = null;
-        saveDraft();
-      }, 400);
-    };
-    const typeRow = editor.createDiv({ cls: "act-progress-type-row" });
-    for (const type of ["进展", "判断", "卡点", "情绪", "下步行动"]) {
-      const chip = typeRow.createEl("button", { text: type, cls: `act-progress-type ${type === recordType ? "is-active" : ""}`, attr: { type: "button" } });
-      chip.addEventListener("click", () => {
-        recordType = type;
-        draft.type = type;
-        saveDraft();
-        typeRow.querySelectorAll(".act-progress-type").forEach((el) => el.removeClass("is-active"));
-        chip.addClass("is-active");
-      });
-    }
-    const inputRow = editor.createDiv({ cls: "act-workbench-input-row" });
-    const input = inputRow.createEl("textarea", {
-      cls: "act-progress-input",
-      attr: { placeholder: "记录进展、判断、卡点...", rows: "4" }
-    });
-    input.value = draft.text;
-    input.addEventListener("input", () => {
-      draft.text = input.value;
-      saveDraftDebounced();
-    });
-    input.addEventListener("blur", () => {
-      if (draftSaveTimer !== null) {
-        window.clearTimeout(draftSaveTimer);
-        draftSaveTimer = null;
-        saveDraft();
-      }
-    });
-    const btnGroup = inputRow.createDiv({ cls: "act-progress-btn-group" });
-    let expanded = false;
-    const expandBtn = btnGroup.createEl("button", { cls: "act-progress-expand", attr: { type: "button" } });
-    setIcon(expandBtn, "maximize-2");
-    expandBtn.addEventListener("click", () => {
-      expanded = !expanded;
-      input.classList.toggle("is-expanded", expanded);
-      setIcon(expandBtn, expanded ? "minimize-2" : "maximize-2");
-      input.focus();
-    });
-    const save = btnGroup.createEl("button", { text: "保存", cls: "act-progress-save", attr: { type: "button" } });
-    save.addEventListener("click", async () => {
-      const text = input.value.trim();
-      if (!text) { new Notice("先写点内容"); input.focus(); return; }
-      if (recordType === "下步行动") {
-        await this.plugin.appendNextAction(task.filePath, text);
-      } else {
-        await this.plugin.appendProgressToTask(task.filePath, `【${recordType}】${text}`);
-      }
-      this.progressDrafts[task.filePath] = { text: "", type: recordType };
-      await this.plugin.saveSettings();
-      await this.render();
-    });
-
     // --- 下步行动 ---
     const section = getNextActionSection(content);
     const contentLines = content.split("\n");
@@ -1968,7 +1869,11 @@ class ActWorkspaceView extends ItemView {
           { name: "- [[日期链接]]", desc: "Obsidian 日期双链开头的列表项" }
         ]
       });
-      for (const entry of entries.slice(0, recentLimit)) {
+      const byNewest = [...entries].sort((a, b) => {
+        const ta = parseProgressMarkerTime(a.marker), tb = parseProgressMarkerTime(b.marker);
+        return (Number.isNaN(tb) ? 0 : tb) - (Number.isNaN(ta) ? 0 : ta);
+      });
+      for (const entry of byNewest.slice(0, recentLimit)) {
         const { tag, body: entryBody } = extractProgressTypeTag(entry.text);
         const item = recentBox.createDiv({ cls: `act-progress-entry ${tag ? `is-type-${tag}` : ""}` });
         const timeRow = item.createDiv({ cls: "act-progress-entry-time" });
@@ -2875,32 +2780,7 @@ export default class ActWorkspacePlugin extends Plugin {
     await this.openPathInSide(path);
   }
 
-  async appendNextAction(path: string, text: string) {
-    const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof TFile)) {
-      new Notice("未找到任务笔记");
-      return;
-    }
-    await this.app.vault.process(file, (content) => {
-      const section = getNextActionSection(content);
-      const todoLine = `- [ ] ${text}`;
-      if (!section) return content + `\n## 下步行动\n\n${todoLine}\n`;
-      const lines = content.split("\n");
-      lines.splice(section.end, 0, todoLine);
-      return lines.join("\n");
-    });
-    new Notice("已添加到下步行动");
-  }
 
-  async appendProgressToTask(path: string, text: string) {
-    const file = this.app.vault.getAbstractFileByPath(path);
-    if (!(file instanceof TFile)) {
-      new Notice("未找到任务笔记");
-      return;
-    }
-    await this.app.vault.process(file, (content) => appendProgressEntry(content, text, this.settings.progressLog));
-    new Notice("已保存到进展记录");
-  }
 
   async completeTaskActionItem(path: string, lineIndex: number) {
     const file = this.app.vault.getAbstractFileByPath(path);
